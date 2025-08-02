@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dinámica de la Exposición</title>
+    <link rel="stylesheet" href="styless.css">
+</head>
+<body>
+    <header>
+        <h1 style="text-align:center; color:#3498db; margin-top:32px;">
+            Dinámica: Escribe la palabra clave
+        </h1>
+    </header>
+    <div style="max-width:400px; margin:40px auto; background:#fff; border-radius:12px; box-shadow:0 2px 12px rgba(52,152,219,0.08); padding:32px;">
+        <form id="palabraForm">
+            <label for="palabra" style="font-size:1.2em;">Escribe la palabra que escuchaste en la exposición:</label>
+            <input type="text" id="palabra" name="palabra" required style="width:100%; padding:8px; margin:16px 0; border-radius:6px; border:1px solid #ccc;">
+            <button type="submit" style="background:var(--color-principal); color:#fff; border:none; padding:10px 24px; border-radius:6px; font-size:1em; cursor:pointer;">
+                Enviar
+            </button>
+        </form>
+        <div id="respuesta" style="margin-top:20px; font-size:1.1em; color:var(--color-principal);"></div>
+    </div>
+    <script>
+        document.getElementById('palabraForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const palabra = document.getElementById('palabra').value.trim();
+            if(palabra) {
+                document.getElementById('respuesta').textContent = '¡Gracias por participar! Tu palabra fue: ' + palabra;
+                document.getElementById('palabraForm').reset();
+            }
+        });
+    </script>
+</body>
+</html>
